@@ -14,8 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-Russian (ru)
   m_GUID: 82155cffcd417434e87db56597998d3d
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: a6b30602ebc03a44285e801fb3299ebf
+    m_Address: Dialogues_ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: dd2657dcb3429bb4fb2d96152c01a808, type: 2}
   m_SchemaSet:
-    m_Schemas: []
+    m_Schemas:
+    - {fileID: 11400000, guid: a458673c5c596bd498eff1a8b3fff0f8, type: 2}
+    - {fileID: 11400000, guid: 1c5ac6d2553c3bd48ad23e639765a564, type: 2}

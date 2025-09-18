@@ -15,7 +15,7 @@ public class DatflowTest : MonoBehaviour
     public GameObject buttonPrefab;
     public GameObject OptionContainer;
 
-    private DialogueNode currentNode;
+    private DialogueResult dialogueResult;
 
     void Start()
     {
@@ -23,8 +23,8 @@ public class DatflowTest : MonoBehaviour
         {
             var graph = DatflowParser.ParseFromYaml(textAsset.text);
             datflowRunner = new DatflowRunner(graph);
-            currentNode = datflowRunner.GetCurrentNode();
-            if (currentNode != null)
+            dialogueResult = datflowRunner.GetResult();
+            if (dialogueResult != null)
             {
                 SetupDialogue();
             }
@@ -37,12 +37,12 @@ public class DatflowTest : MonoBehaviour
 
     void SetupDialogue()
     {
-        var dialogueString = LocalizationSettings.StringDatabase.GetLocalizedString(stringTableCollection.name, currentNode.Text);
+        var dialogueString = LocalizationSettings.StringDatabase.GetLocalizedString(stringTableCollection.name, dialogueResult.Text);
 
         dialogueText.text = dialogueString;
-        for (var idx = 0; idx < currentNode.Options.Count; idx++)
+        for (var idx = 0; idx < dialogueResult.Options.Count; idx++)
         {
-            var option = currentNode.Options[idx];
+            var option = dialogueResult.Options[idx];
             var button = Instantiate(buttonPrefab);
             var textCmp = button.GetComponentInChildren<TextMeshProUGUI>();
 
@@ -54,12 +54,12 @@ public class DatflowTest : MonoBehaviour
             var currentIdx = idx;
             buttonCmp.onClick.AddListener(() =>
             {
-                currentNode = datflowRunner.ChooseOption(currentIdx);
+                dialogueResult = datflowRunner.ChooseOption(currentIdx);
                 foreach (Transform childButton in OptionContainer.transform)
                 {
                     Destroy(childButton.gameObject);
                 }
-                if (currentNode != null)
+                if (dialogueResult != null)
                 {
                     SetupDialogue();
                 }

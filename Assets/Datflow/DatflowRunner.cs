@@ -1,9 +1,8 @@
 using System.Linq;
-using UnityEngine;
+using System.Collections.Generic;
 
 namespace Datflow
 {
-
     public class DatflowRunner
     {
         private readonly DialogueGraph _graph;
@@ -32,12 +31,12 @@ namespace Datflow
 
         private bool EvaluateCondition(string condition)
         {
-            return true;
+            return true; // TODO: подключить реальный движок
         }
 
         private void EvaluateScript(string source)
         {
-
+            // TODO: подключить скриптовый движок или DSL
         }
 
         private void Run()
@@ -46,17 +45,14 @@ namespace Datflow
 
             string? nextId = null;
 
-            // Process current node
             switch (_current.Type)
             {
                 case DialogueNodeType.Branch:
-                    // Choose the first option that evaluates to true
-                    for (int i = 0; i < _current.Options.Count; i++)
+                    foreach (var option in _current.Options)
                     {
-                        var option = _current.Options[i];
                         if (option.Condition != null && EvaluateCondition(option.Condition))
                         {
-                            nextId = _current.Options[i].Next;
+                            nextId = option.Next;
                             break;
                         }
                     }
@@ -65,20 +61,15 @@ namespace Datflow
                 case DialogueNodeType.Script:
                     if (_current.Text != null)
                         EvaluateScript(_current.Text);
-                    // Choose default option
-                    nextId = _current.Options[0].Next;
+                    if (_current.Options.Count > 0)
+                        nextId = _current.Options[0].Next;
                     break;
 
                 case DialogueNodeType.Dialogue:
-                    // Filter options based on conditions
-                    _current.Options = _current.Options.Where(opt =>
-                    {
-                        return opt.Condition == null || EvaluateCondition(opt.Condition) == true;
-                    }).ToList();
+                    // Оставляем обработку условий для DialogueResult
                     break;
             }
 
-            // Run until reach DialogueNode or dialogue end
             int safetyCounter = 0;
             while (_current != null && _current?.Type != DialogueNodeType.Dialogue)
             {
@@ -100,15 +91,46 @@ namespace Datflow
             }
         }
 
-        public DialogueNode? GetCurrentNode()
+        public DialogueResult GetResult()
         {
-            return _current;
+            if (_current == null)
+            {
+                return new DialogueResult
+                {
+                    Text = null,
+                    Options = new List<DialogueOptionResult>(),
+                    IsFinished = true
+                };
+            }
+
+            var options = _current.Options
+                .Select((opt, i) => new DialogueOptionResult
+                {
+                    Text = opt.Text,
+                    Index = i,
+                    IsAvailable = opt.Condition == null || EvaluateCondition(opt.Condition)
+                })
+                .ToList();
+
+            return new DialogueResult
+            {
+                Text = _current.Text,
+                Options = options,
+                IsFinished = false
+            };
         }
 
-
-        public DialogueNode? ChooseOption(int index)
+        public DialogueResult ChooseOption(int index)
         {
-            if (_current == null) return null;
+            if (_current == null)
+            {
+                return new DialogueResult
+                {
+                    Text = null,
+                    Options = new List<DialogueOptionResult>(),
+                    IsFinished = true
+                };
+            }
 
             if (index < 0 || index >= _current.Options.Count)
             {
@@ -123,10 +145,21 @@ namespace Datflow
 
             Run();
 
-            return _current;
+            return GetResult();
         }
-
-        public bool IsFinished => _current == null;
     }
 
+    public class DialogueResult
+    {
+        public string? Text { get; set; }
+        public IReadOnlyList<DialogueOptionResult> Options { get; set; } = new List<DialogueOptionResult>();
+        public bool IsFinished { get; set; }
+    }
+
+    public class DialogueOptionResult
+    {
+        public string? Text { get; set; }
+        public bool IsAvailable { get; set; }
+        public int Index { get; set; }
+    }
 }

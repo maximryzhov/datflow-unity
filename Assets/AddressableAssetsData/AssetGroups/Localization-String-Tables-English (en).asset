@@ -14,8 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: 70f2f4b5694f07a48977427d255146aa
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 9c6fdc0ba342ec94d97e22283493b55c
+    m_Address: Dialogues_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: dd2657dcb3429bb4fb2d96152c01a808, type: 2}
   m_SchemaSet:
-    m_Schemas: []
+    m_Schemas:
+    - {fileID: 11400000, guid: f1d55ab863761914ea916bc5ae2226c5, type: 2}
+    - {fileID: 11400000, guid: ee9c5e76762e6a640b953104fd33b05d, type: 2}

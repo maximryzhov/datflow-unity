@@ -14,8 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_GroupName: Localization-Assets-Shared
   m_GUID: c59fb77e4a261984796d37704f740bd4
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: e352407dde66a5548aeb0ef69e1c8165
+    m_Address: Assets/Localization/Dialogues Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: dd2657dcb3429bb4fb2d96152c01a808, type: 2}
   m_SchemaSet:
-    m_Schemas: []
+    m_Schemas:
+    - {fileID: 11400000, guid: 4548e724e4f0d7942ae4cda39e8df6f3, type: 2}
+    - {fileID: 11400000, guid: 5547dae5b2484b047baef9f288516a90, type: 2}
