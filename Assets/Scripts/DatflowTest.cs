@@ -25,7 +25,7 @@ public class DatflowTest : MonoBehaviour
             var graph = DatflowParser.ParseFromYaml(textAsset.text);
             datflowRunner = new DatflowRunner(graph);
             dialogueResult = datflowRunner.GetResult();
-            if (dialogueResult != null)
+            if (!dialogueResult.IsFinished)
             {
                 SetupDialogue();
             }
@@ -60,7 +60,7 @@ public class DatflowTest : MonoBehaviour
                 {
                     Destroy(childButton.gameObject);
                 }
-                if (dialogueResult != null)
+                if (!dialogueResult.IsFinished)
                 {
                     SetupDialogue();
                 }
