@@ -18,48 +18,48 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 712153997322
-    m_Localized: No way! I am out of here.
+  - m_Id: 19888316416
+    m_Localized: Hello to you too!
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997321
-    m_Localized: That's fine.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997320
-    m_Localized: We can go over it again.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997319
-    m_Localized: Wait! Don't leave yet...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997318
-    m_Localized: Goodbye then.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997317
-    m_Localized: I am nobody...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997316
-    m_Localized: And who are you?
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997315
-    m_Localized: World? I am sure I am not World!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997314
-    m_Localized: Hello world
-    m_Metadata:
-      m_Items: []
-  - m_Id: 712153997313
+  - m_Id: 19917676544
     m_Localized: Heh... yeah.
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997312
-    m_Localized: Hello to you too!
+  - m_Id: 19921870848
+    m_Localized: Hello world
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19921870849
+    m_Localized: World? I am sure I am not World!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065152
+    m_Localized: And who are you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065153
+    m_Localized: I am nobody...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065154
+    m_Localized: Goodbye then.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065155
+    m_Localized: Wait! Don't leave yet...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065156
+    m_Localized: We can go over it again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065157
+    m_Localized: That's fine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19926065158
+    m_Localized: No way! I am out of here.
     m_Metadata:
       m_Items: []
   references:

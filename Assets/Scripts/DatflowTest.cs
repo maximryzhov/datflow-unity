@@ -3,18 +3,19 @@ using Datflow;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
-using UnityEditor.Localization;
+using System.Collections;
 
 public class DatflowTest : MonoBehaviour
 {
     public TextAsset textAsset;
-    public StringTableCollection stringTableCollection;
 
     public DatflowRunner datflowRunner;
     public TextMeshProUGUI dialogueText;
     public GameObject buttonPrefab;
     public GameObject OptionContainer;
-
+    [SerializeField]
+    [HideInInspector]
+    private string _tableCollectionName;
     private DialogueResult dialogueResult;
 
     void Start()
@@ -37,7 +38,7 @@ public class DatflowTest : MonoBehaviour
 
     void SetupDialogue()
     {
-        var dialogueString = LocalizationSettings.StringDatabase.GetLocalizedString(stringTableCollection.name, dialogueResult.Text);
+        var dialogueString = LocalizationSettings.StringDatabase.GetLocalizedString(_tableCollectionName, dialogueResult.Text);
 
         dialogueText.text = dialogueString;
         for (var idx = 0; idx < dialogueResult.Options.Count; idx++)
@@ -46,7 +47,7 @@ public class DatflowTest : MonoBehaviour
             var button = Instantiate(buttonPrefab);
             var textCmp = button.GetComponentInChildren<TextMeshProUGUI>();
 
-            var optionString = LocalizationSettings.StringDatabase.GetLocalizedString(stringTableCollection.name, option.Text);
+            var optionString = LocalizationSettings.StringDatabase.GetLocalizedString(_tableCollectionName, option.Text);
 
             textCmp.text = optionString;
             button.transform.SetParent(OptionContainer.transform);

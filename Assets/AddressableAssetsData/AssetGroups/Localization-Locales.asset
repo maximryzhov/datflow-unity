@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Localization-Locales
   m_EditorClassIdentifier: 
   m_GroupName: Localization-Locales
-  m_GUID: 209aabd5bb34647419cc7f07ee3b61fc
+  m_GUID: 9a3121ab735ade549954e909512e9b4e
   m_SerializeEntries:
-  - m_GUID: 8d1a93008ba4ae64cbd8a7a0019dae8f
+  - m_GUID: 6015d7ff68e3ea041a3b9a2fa14e7a78
     m_Address: English (en)
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b21abfc566707ac4fbbff3ed40336848
+  - m_GUID: 635cd40307d30d34e83a0c5a2cdd2b0d
     m_Address: Russian (ru)
     m_ReadOnly: 1
     m_SerializedLabels:

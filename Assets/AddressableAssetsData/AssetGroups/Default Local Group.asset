@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: Default Local Group
   m_EditorClassIdentifier: 
   m_GroupName: Default Local Group
-  m_GUID: c69ee78ec89bc3044bcc602ca7100f41
-  m_SerializeEntries: []
+  m_GUID: f5f3d319ac08e3a44989e8b43b75aad6
+  m_SerializeEntries:
+  - m_GUID: c6cbf643c585ab34e8263cb85ef270f4
+    m_Address: Assets/Localization/Localization Settings.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: dd2657dcb3429bb4fb2d96152c01a808, type: 2}
   m_SchemaSet:

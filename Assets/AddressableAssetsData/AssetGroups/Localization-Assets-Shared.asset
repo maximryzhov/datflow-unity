@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Localization-Assets-Shared
   m_EditorClassIdentifier: 
   m_GroupName: Localization-Assets-Shared
-  m_GUID: c59fb77e4a261984796d37704f740bd4
+  m_GUID: a46f8c4b6eed95b43a9216c66482ec44
   m_SerializeEntries:
   - m_GUID: e352407dde66a5548aeb0ef69e1c8165
     m_Address: Assets/Localization/Dialogues Shared Data.asset

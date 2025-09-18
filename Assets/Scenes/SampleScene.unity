@@ -387,10 +387,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   textAsset: {fileID: 4900000, guid: 524e8e94e62dd47439de575f6fb6fb2b, type: 3}
-  stringTableCollection: {fileID: 11400000, guid: ca3fbb78efa32ee43ba8338d9a64fae2, type: 2}
   dialogueText: {fileID: 42550106}
   buttonPrefab: {fileID: 4716682185957504387, guid: 49b262ffe1900db46b5ca09e598f6950, type: 3}
   OptionContainer: {fileID: 747290112}
+  _tableCollectionName: Dialogues
 --- !u!4 &154956325
 Transform:
   m_ObjectHideFlags: 0

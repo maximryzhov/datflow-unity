@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Localization-String-Tables-Russian (ru)
   m_EditorClassIdentifier: 
   m_GroupName: Localization-String-Tables-Russian (ru)
-  m_GUID: 82155cffcd417434e87db56597998d3d
+  m_GUID: 22195465e3c37db45a52bb62755c0c59
   m_SerializeEntries:
   - m_GUID: a6b30602ebc03a44285e801fb3299ebf
     m_Address: Dialogues_ru

@@ -15,58 +15,58 @@ MonoBehaviour:
   m_TableCollectionName: Dialogues
   m_TableCollectionNameGuidString: e352407dde66a5548aeb0ef69e1c8165
   m_Entries:
-  - m_Id: 712153997312
+  - m_Id: 19888316416
     m_Key: string_1
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997313
+  - m_Id: 19917676544
     m_Key: string_2
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997314
+  - m_Id: 19921870848
     m_Key: string_0
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997315
+  - m_Id: 19921870849
     m_Key: string_4
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997316
+  - m_Id: 19926065152
     m_Key: string_5
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997317
+  - m_Id: 19926065153
     m_Key: string_6
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997318
+  - m_Id: 19926065154
     m_Key: string_7
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997319
+  - m_Id: 19926065155
     m_Key: string_8
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997320
+  - m_Id: 19926065156
     m_Key: string_9
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997321
+  - m_Id: 19926065157
     m_Key: string_10
     m_Metadata:
       m_Items: []
-  - m_Id: 712153997322
+  - m_Id: 19926065158
     m_Key: string_11
     m_Metadata:
       m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
-    rid: 6192128833843888408
+    rid: 6192128833843888489
   references:
     version: 2
     RefIds:
-    - rid: 6192128833843888408
+    - rid: 6192128833843888489
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1758192112979
+        m_CustomEpoch: 1758204370046
