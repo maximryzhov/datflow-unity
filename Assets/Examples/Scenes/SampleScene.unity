@@ -425,6 +425,17 @@ MonoBehaviour:
     returnType: System.Void
     target: {fileID: 154956324}
     methodName: HelloWorld
+  - parameters:
+    - System.Int32
+    - System.Int32
+    returnType: System.Int32
+    target: {fileID: 154956324}
+    methodName: Add
+  - parameters:
+    - System.String
+    returnType: System.Void
+    target: {fileID: 154956324}
+    methodName: Log
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

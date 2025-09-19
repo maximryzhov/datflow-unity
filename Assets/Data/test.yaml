@@ -18,9 +18,8 @@ Node2:
 Node6:
   type: script
   text: |
-    DatflowTest.HelloWorld()
-    DatflowTest.Add(2, 3)
-    DatflowTest.Log("Hello from dialogue")
+    $test += 100
+    Log($test)
 Node9:
   type: dialogue
   text: string_9

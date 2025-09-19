@@ -5,13 +5,19 @@ using System.Text.RegularExpressions;
 namespace DatExpr
 {
     // EvalContext: stores variables and functions
+    [Serializable]
     public class EvalContext
     {
         private readonly Dictionary<string, object> _vars = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Delegate> _methods = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Dictionary<string, Delegate>> _libraries = new(StringComparer.OrdinalIgnoreCase);
 
-        private static readonly Regex ExprNameRegex = new Regex(@"^@?[a-zA-Z_][a-zA-Z0-9_]*$",RegexOptions.Compiled);
+        private static readonly Regex ExprNameRegex = new Regex(@"^@?[a-zA-Z_][a-zA-Z0-9_]*$", RegexOptions.Compiled);
+
+        public Dictionary<string, object> GetVars()
+        {
+            return _vars;
+        }
 
         public static void CheckValidName(string name)
         {

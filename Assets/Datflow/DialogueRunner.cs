@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using DatExpr;
+using UnityEngine;
 
 namespace Datflow
 {
@@ -34,7 +35,8 @@ namespace Datflow
 
         private bool EvaluateCondition(string condition)
         {
-            return true; // TODO: подключить реальный движок
+            var eval = new Evaluator(_evalContext);
+            return (bool)eval.Evaluate(Parser.Parse(condition));
         }
 
         private void EvaluateScript(string source)

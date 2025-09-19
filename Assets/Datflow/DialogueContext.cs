@@ -8,18 +8,19 @@ namespace Datflow
     public class DialogueContext : MonoBehaviour
     {
         public List<DialogueCallback> dialogueMethods;
-        public EvalContext evalContext;
+        [SerializeField]
+        public EvalContext evalContext = new();
 
         void Start()
         {
-            evalContext = new();
-
             foreach (var dm in dialogueMethods)
             {
                 var methodDelegate = CreateDelegateForMethod(dm);
                 evalContext.RegisterLibrary(dm.Target.name);
                 evalContext.RegisterLibraryMethod(dm.Target.name, dm.MethodName, methodDelegate);
             }
+            evalContext.RegisterMethod("Log", new Action<object>(Debug.Log));
+            evalContext.SetVariable("test", 100);
         }
 
         public static Delegate CreateDelegateForMethod(DialogueCallback dm)
@@ -60,7 +61,7 @@ namespace Datflow
                 };
             }
 
-            return Delegate.CreateDelegate(delegateType, dm.Target,  dm.MethodName);
+            return Delegate.CreateDelegate(delegateType, dm.Target, dm.MethodName);
         }
 
     }
