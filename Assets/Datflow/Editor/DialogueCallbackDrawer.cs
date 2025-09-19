@@ -3,10 +3,9 @@ using System.Linq;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Events;
 
-[CustomPropertyDrawer(typeof(SingleListenerUnityEvent))]
-public class SingleListenerUnityEventDrawer : PropertyDrawer
+[CustomPropertyDrawer(typeof(DialogueCallback))]
+public class DialogueCallbackDrawer : PropertyDrawer
 {
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
@@ -18,22 +17,15 @@ public class SingleListenerUnityEventDrawer : PropertyDrawer
 
         EditorGUI.indentLevel++;
 
-        // Access the first persistent call
-        var calls = property.FindPropertyRelative("m_PersistentCalls.m_Calls");
-        if (calls.arraySize == 0)
-            calls.InsertArrayElementAtIndex(0);
-
-        var firstCall = calls.GetArrayElementAtIndex(0);
-
         EditorGUI.BeginChangeCheck();
 
         // Draw target object
-        var targetProp = firstCall.FindPropertyRelative("m_Target");
+        var targetProp = property.FindPropertyRelative("target");
         position.y += EditorGUIUtility.singleLineHeight + 2;
         EditorGUI.PropertyField(position, targetProp, new GUIContent("Target"));
 
         // Draw method name dropdown
-        var methodNameProp = firstCall.FindPropertyRelative("m_MethodName");
+        var methodNameProp = property.FindPropertyRelative("methodName");
         if (targetProp.objectReferenceValue != null)
         {
             UnityEngine.Object targetObj = targetProp.objectReferenceValue;
@@ -86,14 +78,6 @@ public class SingleListenerUnityEventDrawer : PropertyDrawer
         if (EditorGUI.EndChangeCheck() && targetProp.objectReferenceValue != null && !string.IsNullOrEmpty(methodNameProp.stringValue))
         {
             SaveMethodInfo(property, targetProp.objectReferenceValue, methodNameProp.stringValue);
-        }
-
-        if (!string.IsNullOrEmpty(methodNameProp.stringValue))
-        {
-            var callStateProp = firstCall.FindPropertyRelative("m_CallState");
-            callStateProp.enumValueIndex = (int)UnityEventCallState.RuntimeOnly;
-            // position.y += EditorGUIUtility.singleLineHeight + 2;
-            // EditorGUI.PropertyField(position, callStateProp, new GUIContent("Call state"));
         }
 
         EditorGUI.indentLevel--;

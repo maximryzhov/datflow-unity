@@ -421,22 +421,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogueMethods:
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 154956324}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: Add
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    parameters: []
-    returnType: 
+  - parameters: []
+    returnType: System.Void
+    target: {fileID: 154956324}
+    methodName: HelloWorld
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

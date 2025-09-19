@@ -7,7 +7,7 @@ namespace Datflow
 {
     public class DialogueContext : MonoBehaviour
     {
-        public List<SingleListenerUnityEvent> dialogueMethods;
+        public List<DialogueCallback> dialogueMethods;
         public EvalContext evalContext;
 
         void Start()
@@ -17,22 +17,22 @@ namespace Datflow
             foreach (var dm in dialogueMethods)
             {
                 var methodDelegate = CreateDelegateForMethod(dm);
-                evalContext.RegisterLibrary(dm.GetPersistentTarget(0).name);
-                evalContext.RegisterLibraryMethod(dm.GetPersistentTarget(0).name, dm.GetPersistentMethodName(0), methodDelegate);
+                evalContext.RegisterLibrary(dm.Target.name);
+                evalContext.RegisterLibraryMethod(dm.Target.name, dm.MethodName, methodDelegate);
             }
         }
 
-        public static Delegate CreateDelegateForMethod(SingleListenerUnityEvent dm)
+        public static Delegate CreateDelegateForMethod(DialogueCallback dm)
         {
 
             Type delegateType;
-            if (dm.returnType == typeof(void).FullName)
+            if (dm.ReturnType == typeof(void).FullName)
             {
-                var typeArgs = new Type[dm.parameters.Length];
-                for (int i = 0; i < dm.parameters.Length; i++)
-                    typeArgs[i] = Type.GetType(dm.parameters[i]);
+                var typeArgs = new Type[dm.Parameters.Length];
+                for (int i = 0; i < dm.Parameters.Length; i++)
+                    typeArgs[i] = Type.GetType(dm.Parameters[i]);
 
-                delegateType = dm.parameters.Length switch
+                delegateType = dm.Parameters.Length switch
                 {
                     0 => typeof(Action),
                     1 => typeof(Action<>).MakeGenericType(typeArgs),
@@ -44,12 +44,12 @@ namespace Datflow
             }
             else
             {
-                var typeArgs = new Type[dm.parameters.Length + 1];
-                for (int i = 0; i < dm.parameters.Length; i++)
-                    typeArgs[i] = Type.GetType(dm.parameters[i]);
-                typeArgs[dm.parameters.Length] = Type.GetType(dm.returnType);
+                var typeArgs = new Type[dm.Parameters.Length + 1];
+                for (int i = 0; i < dm.Parameters.Length; i++)
+                    typeArgs[i] = Type.GetType(dm.Parameters[i]);
+                typeArgs[dm.Parameters.Length] = Type.GetType(dm.ReturnType);
 
-                delegateType = dm.parameters.Length switch
+                delegateType = dm.Parameters.Length switch
                 {
                     0 => typeof(Func<>).MakeGenericType(typeArgs),
                     1 => typeof(Func<,>).MakeGenericType(typeArgs),
@@ -60,10 +60,7 @@ namespace Datflow
                 };
             }
 
-            var target = dm.GetPersistentTarget(0);
-            var methodName = dm.GetPersistentMethodName(0);
-            Debug.Log(delegateType);
-            return Delegate.CreateDelegate(delegateType, target, methodName);
+            return Delegate.CreateDelegate(delegateType, dm.Target,  dm.MethodName);
         }
 
     }
