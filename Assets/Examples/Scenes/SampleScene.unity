@@ -367,6 +367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 154956325}
   - component: {fileID: 154956324}
+  - component: {fileID: 154956326}
   m_Layer: 0
   m_Name: DatflowTest
   m_TagString: Untagged
@@ -390,6 +391,7 @@ MonoBehaviour:
   dialogueText: {fileID: 42550106}
   buttonPrefab: {fileID: 4716682185957504387, guid: 49b262ffe1900db46b5ca09e598f6950, type: 3}
   OptionContainer: {fileID: 747290112}
+  dialogueContext: {fileID: 154956326}
   _tableCollectionName: Dialogues
 --- !u!4 &154956325
 Transform:
@@ -406,6 +408,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &154956326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154956323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65b6ff4ba16f49c4ab9e373467de5b73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogueMethods:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 154956324}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: Add
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    parameters: []
+    returnType: 
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

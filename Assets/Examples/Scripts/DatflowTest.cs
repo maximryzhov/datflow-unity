@@ -3,16 +3,17 @@ using Datflow;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.Localization.Settings;
-using System.Collections;
 
 public class DatflowTest : MonoBehaviour
 {
     public TextAsset textAsset;
 
-    public DatflowRunner datflowRunner;
+    public DialogueRunner datflowRunner;
     public TextMeshProUGUI dialogueText;
     public GameObject buttonPrefab;
     public GameObject OptionContainer;
+    public DialogueContext dialogueContext;
+
     [SerializeField]
     [HideInInspector]
     private string _tableCollectionName;
@@ -22,8 +23,8 @@ public class DatflowTest : MonoBehaviour
     {
         if (textAsset != null)
         {
-            var graph = DatflowParser.ParseFromYaml(textAsset.text);
-            datflowRunner = new DatflowRunner(graph);
+            var graph = DialogueParser.ParseFromYaml(textAsset.text);
+            datflowRunner = new DialogueRunner(graph, dialogueContext.evalContext);
             dialogueResult = datflowRunner.GetResult();
             if (!dialogueResult.IsFinished)
             {
@@ -71,5 +72,20 @@ public class DatflowTest : MonoBehaviour
             });
 
         }
+    }
+
+    public void HelloWorld()
+    {
+        Debug.Log("Hello, world");
+    }
+
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    public void Log(string msg)
+    {
+        Debug.Log(msg);
     }
 }

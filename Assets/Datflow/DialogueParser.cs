@@ -6,7 +6,7 @@ using YamlDotNet.Serialization.NamingConventions;
 
 namespace Datflow
 {
-    public static class DatflowParser
+    public static class DialogueParser
     {
         public static DialogueGraph ParseFromYaml(string yamlContent)
         {

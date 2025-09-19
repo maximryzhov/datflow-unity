@@ -1,17 +1,20 @@
 using System.Linq;
 using System.Collections.Generic;
+using DatExpr;
 
 namespace Datflow
 {
-    public class DatflowRunner
+    public class DialogueRunner
     {
         private readonly DialogueGraph _graph;
+        private readonly EvalContext _evalContext;
 #nullable enable
         private DialogueNode? _current;
 
-        public DatflowRunner(DialogueGraph graph)
+        public DialogueRunner(DialogueGraph graph, EvalContext evalContext)
         {
             _graph = graph;
+            _evalContext = evalContext;
 
             _current = _graph.Nodes.Values.FirstOrDefault(n => n.Type == DialogueNodeType.Start);
             if (_current != null)
@@ -36,7 +39,14 @@ namespace Datflow
 
         private void EvaluateScript(string source)
         {
-            // TODO: подключить скриптовый движок или DSL
+            var eval = new Evaluator(_evalContext);
+            foreach (string line in source.Split("\n"))
+            {
+                if (!string.IsNullOrEmpty(line) && !string.IsNullOrWhiteSpace(line))
+                {
+                    eval.Evaluate(Parser.Parse(line));
+                }
+            }
         }
 
         private void Run()
