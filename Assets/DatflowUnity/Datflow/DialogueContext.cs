@@ -22,8 +22,6 @@ namespace Datflow
                 evalContext.RegisterLibraryMethod(dm.Target.name, dm.MethodName, methodDelegate);
             }
             evalContext.RegisterMethod("Log", new Action<object>(Debug.Log));
-            evalContext.SetVariable("test", 100);
-            evalContext.SetVariable("testFlag", true);
         }
 
         public static Delegate CreateDelegateForMethod(DialogueCallback dm)
