@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using DatExpr;
+using System.Linq;
 
 namespace Datflow
 {
@@ -81,10 +82,20 @@ namespace Datflow
 
         public void OnAfterDeserialize()
         {
+            var keys = evalContext.Vars.Keys.ToArray();
+            foreach (var key in keys)
+            {
+                evalContext.UnsetVariable(key);
+            }
             foreach (var item in _dialogueVariables.Items)
             {
                 evalContext.SetVariable(item.Key, item.Val);
             }
+        }
+
+        public void AddVar(string key, object value)
+        {
+            _dialogueVariables.Items.Add(new SerializableVar(key, value));
         }
 
     }

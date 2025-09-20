@@ -53,6 +53,11 @@ namespace DatExpr
             Vars[key] = value;
         }
 
+        public void UnsetVariable(string key)
+        {
+            _vars.Remove(key);
+        }
+
         public void RegisterMethod(string name, Delegate meth)
         {
             CheckValidName(name);

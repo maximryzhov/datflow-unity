@@ -9,7 +9,9 @@ public class ObjectSerializableDrawer : PropertyDrawer
     private const float indent = 10f;
     private const float padding = 2f;
     private const float deleteButtonWidth = 20f;
-    private bool showVariables = true;
+    private object newEntryValue = null;
+    private string newEntryKey = null;
+    private int deleteEntryIdx = -1;
 
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
@@ -17,12 +19,13 @@ public class ObjectSerializableDrawer : PropertyDrawer
         position.x += indent;
 
         Rect foldoutRect = new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight);
-        showVariables = EditorGUI.Foldout(foldoutRect, showVariables, " Dialogue Variables", true);
+        property.isExpanded = EditorGUI.Foldout(foldoutRect, property.isExpanded, " Dialogue Variables", true);
 
-        if (showVariables)
+        if (property.isExpanded)
         {
+            property.serializedObject.Update();
+
             var itemsArray = property.FindPropertyRelative("Items");
-            var arraySize = itemsArray.arraySize;
 
             Rect keyRect;
             Rect valueRect;
@@ -31,7 +34,7 @@ public class ObjectSerializableDrawer : PropertyDrawer
             position.y += EditorGUIUtility.singleLineHeight + 2;
 
             float y = position.y;
-            for (int i = 0; i < arraySize; i++)
+            for (int i = 0; i < itemsArray.arraySize; i++)
             {
                 float fieldWidth = (position.width - deleteButtonWidth - padding - indent) / 2f;
                 keyRect = new Rect(position.x, y, fieldWidth, lineHeight);
@@ -54,11 +57,30 @@ public class ObjectSerializableDrawer : PropertyDrawer
 
                 if (GUI.Button(deleteRect, "X"))
                 {
-
+                    deleteEntryIdx = i;
                 }
                 y += EditorGUIUtility.singleLineHeight + 2;
             }
+
+            Rect buttonsRect = new Rect(position.x, y, position.width, lineHeight);
+            if (newEntryValue == null)
+            {
+                DrawAddButtons(buttonsRect, property);
+            }
+            else
+            {
+                DrawNewEntry(buttonsRect, property);
+            }
+
             EditorGUI.indentLevel--;
+
+            if (deleteEntryIdx >= 0)
+            {
+                itemsArray.DeleteArrayElementAtIndex(deleteEntryIdx);
+                property.serializedObject.ApplyModifiedProperties();
+                deleteEntryIdx = -1;
+            }
+
         }
 
         EditorGUI.EndProperty();
@@ -95,11 +117,63 @@ public class ObjectSerializableDrawer : PropertyDrawer
         }
         return newValue;
     }
+
+    private void DrawAddButtons(Rect position, SerializedProperty property)
+    {
+        float buttonSpacing = 5f;
+        float buttonWidth = (position.width - indent - buttonSpacing * 2) / 3f;
+
+        Rect stringButtonRect = new Rect(position.x, position.y, buttonWidth, lineHeight);
+        Rect intButtonRect = new Rect(position.x + buttonWidth + buttonSpacing, position.y, buttonWidth, lineHeight);
+        Rect boolButtonRect = new Rect(position.x + (buttonWidth + buttonSpacing) * 2, position.y, buttonWidth, lineHeight);
+
+        if (GUI.Button(stringButtonRect, "Add String"))
+        {
+            newEntryValue = "";
+        }
+        if (GUI.Button(intButtonRect, "Add Number"))
+        {
+            newEntryValue = 0.0;
+        }
+        if (GUI.Button(boolButtonRect, "Add Bool"))
+        {
+            newEntryValue = false;
+        }
+    }
+
+    private void DrawNewEntry(Rect position, SerializedProperty property)
+    {
+        float buttonSpacing = 5f;
+        float buttonWidth = (position.width - indent - buttonSpacing * 2) / 3f;
+
+        Rect inputRect = new Rect(position.x, position.y, buttonWidth, lineHeight);
+        Rect okButtonRect = new Rect(position.x + buttonWidth + buttonSpacing, position.y, buttonWidth, lineHeight);
+        Rect cancelButtonRect = new Rect(position.x + (buttonWidth + buttonSpacing) * 2, position.y, buttonWidth, lineHeight);
+
+        newEntryKey = EditorGUI.TextField(inputRect, newEntryKey);
+
+        if (GUI.Button(okButtonRect, "OK"))
+        {
+            // TODO: check newKey is unique
+            var itemsArray = property.FindPropertyRelative("Items");
+            itemsArray.arraySize += 1;
+            var element = itemsArray.GetArrayElementAtIndex(itemsArray.arraySize - 1);
+            element.FindPropertyRelative("Key").stringValue = newEntryKey;
+            element.FindPropertyRelative("valSerialized").stringValue = SerializableVar.SerializeField(newEntryValue);
+        }
+
+        if (GUI.Button(cancelButtonRect, "Cancel"))
+        {
+            newEntryValue = null;
+        }
+
+    }
+
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
-        float height = EditorGUIUtility.singleLineHeight;
+        float height = EditorGUIUtility.singleLineHeight * 2 + padding * 1;
 
-        if (showVariables)
+        if (property.isExpanded)
         {
             var itemsArray = property.FindPropertyRelative("Items");
             var arraySize = itemsArray.arraySize;
