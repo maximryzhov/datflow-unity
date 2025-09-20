@@ -50,7 +50,7 @@ namespace DatExpr
             if (string.IsNullOrEmpty(name)) throw new ArgumentException("Variable name can't be empty");
             CheckValidName(name);
             var key = NormalizeVarName(name);
-            Vars[key] = value;
+            _vars[key] = value;
         }
 
         public void UnsetVariable(string key)
