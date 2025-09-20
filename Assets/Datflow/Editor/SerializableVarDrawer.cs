@@ -154,17 +154,34 @@ public class ObjectSerializableDrawer : PropertyDrawer
 
         if (GUI.Button(okButtonRect, "OK"))
         {
-            // TODO: check newKey is unique
+            if (string.IsNullOrEmpty(newEntryKey) || string.IsNullOrWhiteSpace(newEntryKey))
+            {
+                Debug.LogError("Key can't be empty");
+                return;
+            }
             var itemsArray = property.FindPropertyRelative("Items");
+            for (int i = 0; i < itemsArray.arraySize; i++)
+            {
+                var existing = itemsArray.GetArrayElementAtIndex(i);
+                if (existing.FindPropertyRelative("Key").stringValue == newEntryKey)
+                {
+                    Debug.LogError($"Duplicate key \"{newEntryKey}\"");
+                    return;
+                }
+            }
+
             itemsArray.arraySize += 1;
             var element = itemsArray.GetArrayElementAtIndex(itemsArray.arraySize - 1);
             element.FindPropertyRelative("Key").stringValue = newEntryKey;
             element.FindPropertyRelative("valSerialized").stringValue = SerializableVar.SerializeField(newEntryValue);
+            newEntryValue = null;
+            newEntryKey = "";
         }
 
         if (GUI.Button(cancelButtonRect, "Cancel"))
         {
             newEntryValue = null;
+            newEntryKey = "";
         }
 
     }
