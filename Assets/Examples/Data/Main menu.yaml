@@ -1,0 +1,34 @@
+Start:
+  type: start
+  options:
+  - next: Main
+Main:
+  type: dialogue
+  text: Main menu
+  options:
+    - next: Play
+      text: Play
+    - next: About
+      text: About
+    - next: Exit
+      text: Exit
+Play:
+  type: script
+  text: MainMenu.StartGame()
+About:
+  type: dialogue
+  text: This menu is made using DATFlow system
+  options:
+    - next: Main
+      text: OK
+Exit:
+  type: dialogue
+  text: Are you sure you want to quit?
+  options:
+    - next: ActualExit
+      text: Yes
+    - next: Main
+      text: No
+ActualExit:
+  type: script
+  text: MainMenu.ExitGame()

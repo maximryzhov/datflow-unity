@@ -3,15 +3,10 @@ using UnityEditor;
 using UnityEngine;
 using UnityEditor.Localization;
 
-[CustomEditor(typeof(DatflowTest))]
-public class DatflowTestEditor : Editor
+[CustomEditor(typeof(DialogueComponent), true)]
+public class DialogueComponentEditor : Editor
 {
-    private SerializedProperty tableNameProperty;
-
-    void OnEnable()
-    {
-        tableNameProperty = serializedObject.FindProperty("_tableCollectionName");
-    }
+    // private SerializedProperty tableNameProperty;
 
     public override void OnInspectorGUI()
     {
@@ -26,6 +21,8 @@ public class DatflowTestEditor : Editor
             collectionNames[i + 1] = collections[i].TableCollectionName;
         }
         collectionNames[0] = "None";
+
+        var tableNameProperty = serializedObject.FindProperty("_tableCollectionName");
 
         int selectedIndex = Mathf.Max(0, System.Array.IndexOf(collectionNames, tableNameProperty.stringValue));
 
@@ -42,7 +39,13 @@ public class DatflowTestEditor : Editor
         }
         if (string.IsNullOrEmpty(tableNameProperty.stringValue))
         {
-            EditorGUILayout.HelpBox("No table selected", MessageType.Warning);
+            EditorGUILayout.HelpBox("No string table selected", MessageType.Warning);
+        }
+
+        var dialogueUIControllerProperty = serializedObject.FindProperty("_dialogueUIController");
+        if (dialogueUIControllerProperty.objectReferenceValue is null)
+        {
+            EditorGUILayout.HelpBox("DialogueUIController is missing", MessageType.Error);
         }
 
         serializedObject.ApplyModifiedProperties();
