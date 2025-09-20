@@ -5,9 +5,9 @@ using UnityEngine;
 namespace Datflow
 {
     [Serializable]
-    public class SerializableVar : ISerializationCallbackReceiver
+    public class DialogueVariable : ISerializationCallbackReceiver
     {
-        public SerializableVar(string key, object val, string valSerialized = null)
+        public DialogueVariable(string key, object val, string valSerialized = null)
         {
             Key = key;
             this.val = val;
@@ -88,8 +88,8 @@ namespace Datflow
     }
 
     [Serializable]
-    public class SerializableVarsList
+    public class DialogueVariablesList
     {
-        public List<SerializableVar> Items;
+        public List<DialogueVariable> Items;
     }
 }

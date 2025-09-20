@@ -10,7 +10,7 @@ namespace Datflow
     {
         public List<DialogueCallback> dialogueMethods;
         [SerializeField]
-        private SerializableVarsList _dialogueVariables = new();
+        private DialogueVariablesList _dialogueVariables = new();
         public EvalContext evalContext = new();
 
         void Start()
@@ -72,7 +72,7 @@ namespace Datflow
             _dialogueVariables.Items.Clear();
             foreach (var kv in evalContext.Vars)
             {
-                _dialogueVariables.Items.Add(new SerializableVar
+                _dialogueVariables.Items.Add(new DialogueVariable
                 (
                     kv.Key,
                     kv.Value
@@ -99,7 +99,7 @@ namespace Datflow
 
         public void AddVar(string key, object value)
         {
-            _dialogueVariables.Items.Add(new SerializableVar(key, value));
+            _dialogueVariables.Items.Add(new DialogueVariable(key, value));
         }
 
     }

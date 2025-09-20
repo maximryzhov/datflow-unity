@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using Datflow;
 
-[CustomPropertyDrawer(typeof(SerializableVarsList))]
+[CustomPropertyDrawer(typeof(DialogueVariablesList))]
 public class ObjectSerializableDrawer : PropertyDrawer
 {
     private const float lineHeight = 20f;
@@ -47,12 +47,12 @@ public class ObjectSerializableDrawer : PropertyDrawer
 
                 // Display value - handle different types appropriately
                 string value = element.FindPropertyRelative("valSerialized").stringValue;
-                object realValue = SerializableVar.DeserializeField(value);
+                object realValue = DialogueVariable.DeserializeField(value);
 
                 object newValue = DrawObjectField(valueRect, realValue);
                 if (newValue != realValue)
                 {
-                    element.FindPropertyRelative("valSerialized").stringValue = SerializableVar.SerializeField(newValue);
+                    element.FindPropertyRelative("valSerialized").stringValue = DialogueVariable.SerializeField(newValue);
                 }
 
                 if (GUI.Button(deleteRect, "X"))
@@ -173,7 +173,7 @@ public class ObjectSerializableDrawer : PropertyDrawer
             itemsArray.arraySize += 1;
             var element = itemsArray.GetArrayElementAtIndex(itemsArray.arraySize - 1);
             element.FindPropertyRelative("Key").stringValue = newEntryKey;
-            element.FindPropertyRelative("valSerialized").stringValue = SerializableVar.SerializeField(newEntryValue);
+            element.FindPropertyRelative("valSerialized").stringValue = DialogueVariable.SerializeField(newEntryValue);
             newEntryValue = null;
             newEntryKey = "";
         }
