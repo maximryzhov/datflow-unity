@@ -8,7 +8,8 @@ namespace Datflow
     public class DialogueContext : MonoBehaviour, ISerializationCallbackReceiver
     {
         public List<DialogueCallback> dialogueMethods;
-        [SerializeField] private List<SerializableVar> _dialogueVariables = new();
+        [SerializeField]
+        private SerializableVarsList _dialogueVariables = new();
         public EvalContext evalContext = new();
 
         void Start()
@@ -67,10 +68,10 @@ namespace Datflow
 
         public void OnBeforeSerialize()
         {
-            _dialogueVariables.Clear();
+            _dialogueVariables.Items.Clear();
             foreach (var kv in evalContext.Vars)
             {
-                _dialogueVariables.Add(new SerializableVar
+                _dialogueVariables.Items.Add(new SerializableVar
                 (
                     kv.Key,
                     kv.Value
@@ -80,7 +81,7 @@ namespace Datflow
 
         public void OnAfterDeserialize()
         {
-            foreach (var item in _dialogueVariables)
+            foreach (var item in _dialogueVariables.Items)
             {
                 evalContext.SetVariable(item.Key, item.Val);
             }

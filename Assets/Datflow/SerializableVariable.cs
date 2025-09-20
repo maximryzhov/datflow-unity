@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Datflow
@@ -84,5 +85,11 @@ namespace Datflow
         {
             val = DeserializeField(valSerialized);
         }
+    }
+
+    [Serializable]
+    public class SerializableVarsList
+    {
+        public List<SerializableVar> Items;
     }
 }

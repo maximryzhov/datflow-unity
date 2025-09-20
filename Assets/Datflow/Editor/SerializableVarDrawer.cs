@@ -2,33 +2,65 @@ using UnityEngine;
 using UnityEditor;
 using Datflow;
 
-[CustomPropertyDrawer(typeof(SerializableVar))]
+[CustomPropertyDrawer(typeof(SerializableVarsList))]
 public class ObjectSerializableDrawer : PropertyDrawer
 {
     private const float lineHeight = 20f;
+    private const float indent = 10f;
     private const float padding = 2f;
+    private const float deleteButtonWidth = 20f;
+    private bool showVariables = true;
 
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         EditorGUI.BeginProperty(position, label, property);
+        position.x += indent;
 
-        float y = position.y + lineHeight + padding;
+        Rect foldoutRect = new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight);
+        showVariables = EditorGUI.Foldout(foldoutRect, showVariables, " Dialogue Variables", true);
 
-        Rect keyRect = new Rect(position.x, y, position.width * 0.4f, lineHeight);
-        Rect valueRect = new Rect(position.x + position.width * 0.4f + padding, y, position.width * 0.6f - padding, lineHeight);
-
-        // Display key (readonly)
-        EditorGUI.LabelField(keyRect, property.FindPropertyRelative("Key").stringValue);
-
-        // Display value - handle different types appropriately
-        string value = property.FindPropertyRelative("valSerialized").stringValue;
-        object realValue = SerializableVar.DeserializeField(value);
-
-        object newValue = DrawObjectField(valueRect, realValue);
-        if (newValue != realValue)
+        if (showVariables)
         {
-            property.FindPropertyRelative("valSerialized").stringValue = SerializableVar.SerializeField(newValue);
+            var itemsArray = property.FindPropertyRelative("Items");
+            var arraySize = itemsArray.arraySize;
+
+            Rect keyRect;
+            Rect valueRect;
+
+            EditorGUI.indentLevel++;
+            position.y += EditorGUIUtility.singleLineHeight + 2;
+
+            float y = position.y;
+            for (int i = 0; i < arraySize; i++)
+            {
+                float fieldWidth = (position.width - deleteButtonWidth - padding - indent) / 2f;
+                keyRect = new Rect(position.x, y, fieldWidth, lineHeight);
+                valueRect = new Rect(position.x + fieldWidth + padding, y, fieldWidth, lineHeight);
+                Rect deleteRect = new Rect(position.x + position.width - deleteButtonWidth - indent, y, deleteButtonWidth, lineHeight);
+
+                var element = itemsArray.GetArrayElementAtIndex(i);
+                // Display key (readonly)
+                EditorGUI.LabelField(keyRect, element.FindPropertyRelative("Key").stringValue);
+
+                // Display value - handle different types appropriately
+                string value = element.FindPropertyRelative("valSerialized").stringValue;
+                object realValue = SerializableVar.DeserializeField(value);
+
+                object newValue = DrawObjectField(valueRect, realValue);
+                if (newValue != realValue)
+                {
+                    element.FindPropertyRelative("valSerialized").stringValue = SerializableVar.SerializeField(newValue);
+                }
+
+                if (GUI.Button(deleteRect, "X"))
+                {
+
+                }
+                y += EditorGUIUtility.singleLineHeight + 2;
+            }
+            EditorGUI.indentLevel--;
         }
+
         EditorGUI.EndProperty();
     }
     private object DrawObjectField(Rect position, object value)
@@ -65,6 +97,17 @@ public class ObjectSerializableDrawer : PropertyDrawer
     }
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
-        return EditorGUIUtility.singleLineHeight * 3;
+        float height = EditorGUIUtility.singleLineHeight;
+
+        if (showVariables)
+        {
+            var itemsArray = property.FindPropertyRelative("Items");
+            var arraySize = itemsArray.arraySize;
+
+            // Add height for each item
+            height += (EditorGUIUtility.singleLineHeight + padding) * arraySize;
+        }
+
+        return height;
     }
 }
