@@ -23,12 +23,7 @@ namespace DatflowExample
 
         public void SetLanguage(string localeIdentifier)
         {
-            StartCoroutine(SetLocale(localeIdentifier));
-        }
 
-        IEnumerator SetLocale(string localeIdentifier)
-        {
-            yield return LocalizationSettings.InitializationOperation;
             var targetLocale = LocalizationSettings.AvailableLocales.Locales.Find(
                 locale => locale.Identifier.Code == localeIdentifier
             );
