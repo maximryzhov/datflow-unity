@@ -1,4 +1,4 @@
-using System.Collections;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 
@@ -18,7 +18,11 @@ namespace DatflowExample
 
         public void ExitGame()
         {
-            Debug.Log("ExitGame");
+#if UNITY_EDITOR
+            EditorApplication.ExitPlaymode();
+#else
+            Application.Quit();
+#endif
         }
 
         public void SetLanguage(string localeIdentifier)

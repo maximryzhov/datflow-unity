@@ -8,7 +8,7 @@ using Datflow;
 
 namespace DatflowExample
 {
-    public class DialogueUIController : DialogueController
+    public class DialogueControllerExample : DialogueController
     {
         public TextMeshProUGUI dialogueText;
         public GameObject buttonPrefab;
