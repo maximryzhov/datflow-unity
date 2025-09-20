@@ -410,6 +410,11 @@ MonoBehaviour:
     returnType: System.Void
     target: {fileID: 1358863171}
     methodName: ExitGame
+  - parameters:
+    - System.String
+    returnType: System.Void
+    target: {fileID: 1358863171}
+    methodName: SetLanguage
   _dialogueVariables:
     Items: []
 --- !u!1 &519420028
@@ -884,8 +889,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _dialogueUIController: {fileID: 1607782094}
-  textAsset: {fileID: 4900000, guid: df3282c5c8d456d4c8e4e83c8785f973, type: 3}
-  _tableCollectionName: 
+  textAsset: {fileID: 4900000, guid: 07bbfe941bcf5a44095d28df0affabe5, type: 3}
+  _tableCollectionName: Menus
 --- !u!1 &1607782091
 GameObject:
   m_ObjectHideFlags: 0
@@ -930,11 +935,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0444ce86688606459a049dd5cfb82e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dialogueContext: {fileID: 154956326}
+  _tableCollectionName: 
   dialogueText: {fileID: 42550106}
   buttonPrefab: {fileID: 4716682185957504387, guid: 49b262ffe1900db46b5ca09e598f6950, type: 3}
   OptionContainer: {fileID: 747290112}
-  dialogueContext: {fileID: 154956326}
-  _tableCollectionName: 
 --- !u!1 &1778950629
 GameObject:
   m_ObjectHideFlags: 0

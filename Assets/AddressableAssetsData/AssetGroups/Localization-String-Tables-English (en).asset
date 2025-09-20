@@ -16,7 +16,7 @@ MonoBehaviour:
   m_GUID: 32b598f02163cba47b9fec7450993282
   m_SerializeEntries:
   - m_GUID: 9c6fdc0ba342ec94d97e22283493b55c
-    m_Address: Dialogues_en
+    m_Address: Menus_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

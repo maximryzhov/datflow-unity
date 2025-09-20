@@ -1,0 +1,68 @@
+Start:
+  type: start
+  options:
+    - next: Dialogue 1
+Dialogue 1:
+  type: dialogue
+  text: string_0001
+  options:
+    - next: Script 2
+      text: string_0002
+    - next: Dialogue 3
+      text: string_0003
+    - next: Dialogue 4
+      text: string_0004
+    - next: Dialogue 2
+      text: string_0005
+Dialogue 2:
+  type: dialogue
+  text: string_0006
+  options:
+    - next: Script 1
+      text: string_0007
+    - next: Dialogue 1
+      text: string_0008
+Script 1:
+  type: script
+  text: MainMenu.ExitGame()
+  options:
+    - {}
+Script 2:
+  type: script
+  text: MainMenu.StartGame()
+  options:
+    - {}
+Dialogue 4:
+  type: dialogue
+  text: string_0004
+  options:
+    - next: Dialogue 5
+      text: string_0014
+    - next: Dialogue 1
+      text: string_0012
+Dialogue 5:
+  type: dialogue
+  text: string_0016
+  options:
+    - next: Script 3
+      text: string_0017
+    - next: Script 4
+      text: string_0018
+    - next: Dialogue 4
+      text: string_0012
+Script 3:
+  type: script
+  text: MainMenu.SetLanguage(en)
+  options:
+    - next: Dialogue 5
+Script 4:
+  type: script
+  text: MainMenu.SetLanguage(ru)
+  options:
+    - next: Dialogue 5
+Dialogue 3:
+  type: dialogue
+  text: string_0011
+  options:
+    - next: Dialogue 1
+      text: string_0012

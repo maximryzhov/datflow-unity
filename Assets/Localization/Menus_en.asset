@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
-  m_Name: Dialogues_en
+  m_Name: Menus_en
   m_EditorClassIdentifier: 
   m_LocaleId:
     m_Code: en
@@ -18,48 +18,60 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 19888316416
-    m_Localized: Hello to you too!
+  - m_Id: 771745009451017
+    m_Localized: Change language
     m_Metadata:
       m_Items: []
-  - m_Id: 19917676544
-    m_Localized: Heh... yeah.
+  - m_Id: 771745009451016
+    m_Localized: Back
     m_Metadata:
       m_Items: []
-  - m_Id: 19921870848
-    m_Localized: Hello world
+  - m_Id: 771745009451015
+    m_Localized: This menu is also implemented with DatFlow. Awesome!
     m_Metadata:
       m_Items: []
-  - m_Id: 19921870849
-    m_Localized: World? I am sure I am not World!
+  - m_Id: 771745009451014
+    m_Localized: No
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065152
-    m_Localized: And who are you?
+  - m_Id: 771745009451013
+    m_Localized: Yes
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065153
-    m_Localized: I am nobody...
+  - m_Id: 771745009451012
+    m_Localized: Do you really want to quit?
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065154
-    m_Localized: Goodbye then.
+  - m_Id: 771745009451011
+    m_Localized: Quit
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065155
-    m_Localized: Wait! Don't leave yet...
+  - m_Id: 771745009451010
+    m_Localized: Options
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065156
-    m_Localized: We can go over it again.
+  - m_Id: 771745009451009
+    m_Localized: About
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065157
-    m_Localized: That's fine.
+  - m_Id: 771745009451008
+    m_Localized: New Game
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065158
-    m_Localized: No way! I am out of here.
+  - m_Id: 771744980090880
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771745009451018
+    m_Localized: Languages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771745009451019
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771745009451020
+    m_Localized: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
     m_Metadata:
       m_Items: []
   references:

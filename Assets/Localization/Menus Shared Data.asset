@@ -10,53 +10,65 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
-  m_Name: Dialogues Shared Data
+  m_Name: Menus Shared Data
   m_EditorClassIdentifier: 
-  m_TableCollectionName: Dialogues
+  m_TableCollectionName: Menus
   m_TableCollectionNameGuidString: e352407dde66a5548aeb0ef69e1c8165
   m_Entries:
-  - m_Id: 19888316416
-    m_Key: string_1
+  - m_Id: 771744980090880
+    m_Key: string_0001
     m_Metadata:
       m_Items: []
-  - m_Id: 19917676544
-    m_Key: string_2
+  - m_Id: 771745009451008
+    m_Key: string_0002
     m_Metadata:
       m_Items: []
-  - m_Id: 19921870848
-    m_Key: string_0
+  - m_Id: 771745009451009
+    m_Key: string_0003
     m_Metadata:
       m_Items: []
-  - m_Id: 19921870849
-    m_Key: string_4
+  - m_Id: 771745009451010
+    m_Key: string_0004
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065152
-    m_Key: string_5
+  - m_Id: 771745009451011
+    m_Key: string_0005
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065153
-    m_Key: string_6
+  - m_Id: 771745009451012
+    m_Key: string_0006
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065154
-    m_Key: string_7
+  - m_Id: 771745009451013
+    m_Key: string_0007
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065155
-    m_Key: string_8
+  - m_Id: 771745009451014
+    m_Key: string_0008
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065156
-    m_Key: string_9
+  - m_Id: 771745009451015
+    m_Key: string_0011
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065157
-    m_Key: string_10
+  - m_Id: 771745009451016
+    m_Key: string_0012
     m_Metadata:
       m_Items: []
-  - m_Id: 19926065158
-    m_Key: string_11
+  - m_Id: 771745009451017
+    m_Key: string_0014
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771745009451018
+    m_Key: string_0016
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771745009451019
+    m_Key: string_0017
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771745009451020
+    m_Key: string_0018
     m_Metadata:
       m_Items: []
   m_Metadata:
