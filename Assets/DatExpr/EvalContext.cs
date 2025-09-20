@@ -14,10 +14,7 @@ namespace DatExpr
 
         private static readonly Regex ExprNameRegex = new Regex(@"^@?[a-zA-Z_][a-zA-Z0-9_]*$", RegexOptions.Compiled);
 
-        public Dictionary<string, object> GetVars()
-        {
-            return _vars;
-        }
+        public Dictionary<string, object> Vars => _vars;
 
         public static void CheckValidName(string name)
         {
@@ -30,7 +27,7 @@ namespace DatExpr
         public bool TryGetVariable(string name, out object value)
         {
             var key = NormalizeVarName(name);
-            bool result = _vars.TryGetValue(key, out value);
+            bool result = Vars.TryGetValue(key, out value);
             if (!result)
             {
                 throw new ContextException($"Undefined variable {name}");
@@ -53,7 +50,7 @@ namespace DatExpr
             if (string.IsNullOrEmpty(name)) throw new ArgumentException("Variable name can't be empty");
             CheckValidName(name);
             var key = NormalizeVarName(name);
-            _vars[key] = value;
+            Vars[key] = value;
         }
 
         public void RegisterMethod(string name, Delegate meth)

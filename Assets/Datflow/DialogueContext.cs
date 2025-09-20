@@ -5,10 +5,10 @@ using DatExpr;
 
 namespace Datflow
 {
-    public class DialogueContext : MonoBehaviour
+    public class DialogueContext : MonoBehaviour, ISerializationCallbackReceiver
     {
         public List<DialogueCallback> dialogueMethods;
-        [SerializeField]
+        [SerializeField] private List<SerializableVar> _dialogueVariables = new();
         public EvalContext evalContext = new();
 
         void Start()
@@ -21,6 +21,7 @@ namespace Datflow
             }
             evalContext.RegisterMethod("Log", new Action<object>(Debug.Log));
             evalContext.SetVariable("test", 100);
+            evalContext.SetVariable("testFlag", true);
         }
 
         public static Delegate CreateDelegateForMethod(DialogueCallback dm)
@@ -62,6 +63,27 @@ namespace Datflow
             }
 
             return Delegate.CreateDelegate(delegateType, dm.Target, dm.MethodName);
+        }
+
+        public void OnBeforeSerialize()
+        {
+            _dialogueVariables.Clear();
+            foreach (var kv in evalContext.Vars)
+            {
+                _dialogueVariables.Add(new SerializableVar
+                (
+                    kv.Key,
+                    kv.Value
+                ));
+            }
+        }
+
+        public void OnAfterDeserialize()
+        {
+            foreach (var item in _dialogueVariables)
+            {
+                evalContext.SetVariable(item.Key, item.Val);
+            }
         }
 
     }
