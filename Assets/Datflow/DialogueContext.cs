@@ -82,10 +82,14 @@ namespace Datflow
 
         public void OnAfterDeserialize()
         {
+            var serializedkeys = _dialogueVariables.Items.Select(i => i.Key);
             var keys = evalContext.Vars.Keys.ToArray();
             foreach (var key in keys)
             {
-                evalContext.UnsetVariable(key);
+                if (!serializedkeys.Contains(key))
+                {
+                    evalContext.UnsetVariable(key);
+                }
             }
             foreach (var item in _dialogueVariables.Items)
             {
