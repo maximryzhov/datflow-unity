@@ -1,7 +1,6 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
-using UnityEngine.SceneManagement;
 
 namespace DatflowExample
 {
@@ -14,7 +13,7 @@ namespace DatflowExample
 
         public void StartGame()
         {
-            SceneManager.LoadScene("Level_1");
+            Debug.Log("Start new game");
         }
 
         public void ExitGame()
