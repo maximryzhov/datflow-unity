@@ -13,6 +13,11 @@ namespace Datflow
         private DialogueVariablesList _dialogueVariables = new();
         public EvalContext evalContext = new();
 
+        void Awake()
+        {
+            DontDestroyOnLoad(this);
+        }
+        
         void Start()
         {
             foreach (var dm in dialogueMethods)

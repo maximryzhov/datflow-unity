@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Collections.Generic;
 using DatExpr;
-using UnityEngine;
 
 namespace Datflow
 {
@@ -78,7 +77,6 @@ namespace Datflow
                     break;
 
                 case DialogueNodeType.Dialogue:
-                    // Оставляем обработку условий для DialogueResult
                     break;
             }
 

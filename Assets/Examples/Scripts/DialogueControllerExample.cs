@@ -1,5 +1,3 @@
-
-
 using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
@@ -13,6 +11,11 @@ namespace DatflowExample
         public TextMeshProUGUI dialogueText;
         public GameObject buttonPrefab;
         public GameObject OptionContainer;
+
+        void Awake()
+        {
+            DontDestroyOnLoad(this);
+        }
 
         public override void StartDialogue(TextAsset textAsset, string tableCollectionName)
         {
